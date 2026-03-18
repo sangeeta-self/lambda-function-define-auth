@@ -21,7 +21,7 @@ public class DefineLambdaAuthHandler implements RequestHandler<CognitoUserPoolDe
             for (var challenge : session) {
                 if (Boolean.TRUE.equals(challenge.getChallengeResult())) {
                     answeredCorrectly = true;
-                    break; // once correct, stop checking
+                    break;
                 } else if (Boolean.FALSE.equals(challenge.getChallengeResult())) {
                     failedAttempts++;
                 }
@@ -37,7 +37,7 @@ public class DefineLambdaAuthHandler implements RequestHandler<CognitoUserPoolDe
             response.setFailAuthentication(true);
 
         } else {
-            response.setChallengeName("CUSTOM_CHALLENGE");
+            response.setChallengeName("customer-challange");
             response.setIssueTokens(false);
             response.setFailAuthentication(false);
         }
