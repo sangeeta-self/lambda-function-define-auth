@@ -10,7 +10,6 @@ repositories {
 dependencies {
     // AWS SDK BOM to control AWS versions
     implementation platform('software.amazon.awssdk:bom:2.29.6')
-
     implementation 'software.amazon.awssdk:cognitoidentityprovider'
     implementation 'software.amazon.awssdk:sns'
     implementation 'software.amazon.awssdk:ses'
@@ -18,12 +17,11 @@ dependencies {
     implementation 'com.amazonaws:aws-lambda-java-events:3.11.2'
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.3'
 
-
 }
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(17)
     }
 }
 
